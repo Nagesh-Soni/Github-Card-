@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Profile Card</title>
+
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: #b4c5e6;
+        font-family: Arial, sans-serif;
+      }
+
+      .card {
+        width: 330px;
+        background: rgb(176, 113, 113);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(20, 1, 1, 0.2);
+        text-align: center;
+      }
+
+      .card img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #d3c2c2;
+      }
+
+      .name {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      .username {
+        color: #555;
+        font-size: 14px;
+      }
+
+      .info {
+        margin-top: 15px;
+        font-size: 16px;
+      }
+
+      .info span {
+        display: block;
+        margin: 4px 0;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 12px;
+        text-decoration: none;
+        color: white;
+        background: #24292e;
+        padding: 10px 15px;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      a:hover {
+        background: #000;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card" id="profileCard">Loading...</div>
+
+    <script>
+      const url = "https://api.github.com/users/Nagesh-Soni";
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", url);
+      xhr.onreadystatechange = () => {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          const data = JSON.parse(xhr.responseText);
+          document.getElementById("profileCard").innerHTML = `  <img src="${
+            data.avatar_url
+          }" alt="Profile Image">
+          <div class="name">${data.name || "No Name"}</div>
+          <div class="username">@${data.login}</div>
+
+          <div class="info">
+            <span><b>Followers:</b> ${data.followers}</span>
+            <span><b>Repos:</b> ${data.public_repos}</span>
+          </div>
+          
+            <a href="${data.html_url}" target="_blank">Visit GitHub</a>
+          `;
+        }
+      };
+
+      xhr.send();
+    </script>
+  </body>
+</html>
