@@ -1,0 +1,35 @@
+# GitHub Profile Card
+
+A simple and responsive **GitHub Profile Card** built using **HTML, CSS, and JavaScript**.  
+It fetches real-time user data from the **GitHub API** and displays it in a clean card UI.
+
+---
+
+## 🚀 Features
+- Fetches live GitHub profile data
+- Displays profile image, name & username
+- Shows followers and public repositories count
+- Direct link to GitHub profile
+- Responsive and clean UI
+
+---
+
+## 🛠️ Technologies Used
+- HTML5
+- CSS3
+- JavaScript (XMLHttpRequest)
+- GitHub REST API
+
+---
+
+## 📸 Preview
+Displays:
+- Profile Avatar
+- Name & Username
+- Followers Count
+- Public Repositories
+- GitHub Profile Link
+
+---
+
+## 📂 Project Structure
